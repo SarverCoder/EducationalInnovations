@@ -1,0 +1,85 @@
+﻿using EducationalInnovations.Domain.Entities;
+using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
+
+namespace EducationalInnovations.Application.Helpers.GenerateJwt;
+
+public class JwtTokenHandler : IJwtTokenHandler
+{
+    private readonly JwtOption _jwtOption;
+
+
+    public JwtTokenHandler(IOptions<JwtOption> jwtOption)
+    {
+        _jwtOption = jwtOption.Value;
+    }
+
+    public string GenerateAccessToken(User user, string token)
+    {
+        var claims = new List<Claim>()
+        {
+            new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
+            new Claim(ClaimTypes.Email, user.Email),
+            new Claim(ClaimTypes.MobilePhone, user.PhoneNumber ?? "no phone"),
+            new Claim(ClaimTypes.Role, user.Role.ToString())
+        };
+
+
+        var authSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtOption.SecretKey));
+
+        var jwtToken = new JwtSecurityToken(
+            issuer: _jwtOption.Issuer,
+            audience: _jwtOption.Audience,
+            expires: DateTime.Now.AddSeconds(_jwtOption.ExpirationInSeconds),
+            claims: claims,
+            signingCredentials: new SigningCredentials(authSigningKey, SecurityAlgorithms.HmacSha256)
+        );
+
+        return new JwtSecurityTokenHandler().WriteToken(jwtToken);
+    }
+
+    public string GenerateRefreshToken()
+    {
+        byte[] bytes = new byte[64];
+
+        using var randomGenerator =
+            RandomNumberGenerator.Create();
+
+        randomGenerator.GetBytes(bytes);
+        return Convert.ToBase64String(bytes);
+    }
+
+    public ClaimsPrincipal? GetPrincipalFromExpiredToken(string token)
+    {
+        var tokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateAudience = false,
+            ValidateIssuer = false,
+            ValidateIssuerSigningKey = true,
+            ValidateLifetime = false, // Token muddati tugagan bo‘lsa ham o‘qish uchun false qilinadi
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtOption.SecretKey))
+        };
+
+        var tokenHandler = new JwtSecurityTokenHandler();
+        try
+        {
+            var principal = tokenHandler.ValidateToken(token, tokenValidationParameters, out var securityToken);
+
+            if (securityToken is not JwtSecurityToken jwtSecurityToken ||
+                !jwtSecurityToken.Header.Alg.Equals(SecurityAlgorithms.HmacSha256, StringComparison.InvariantCultureIgnoreCase))
+            {
+                return null;
+            }
+
+            return principal;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+}
