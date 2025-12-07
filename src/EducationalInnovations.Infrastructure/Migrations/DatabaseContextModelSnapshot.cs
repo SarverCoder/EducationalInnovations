@@ -74,6 +74,148 @@ namespace EducationalInnovations.Infrastructure.Migrations
                     b.HasIndex("AuthorId");
 
                     b.ToTable("Articles");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AuthorId = 1,
+                            Category = 0,
+                            Content = "To'liq kontent",
+                            CreatedAt = new DateTime(2025, 11, 17, 7, 41, 58, 740, DateTimeKind.Utc).AddTicks(3368),
+                            LikeCount = 0,
+                            PublishedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = 2,
+                            Summary = "AI asosida ta'limdagi o'zgarishlar",
+                            Title = "AI ta'lim sohasida yangiliklar",
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AuthorId = 1,
+                            Category = 2,
+                            Content = "To'liq matn",
+                            CreatedAt = new DateTime(2025, 11, 17, 7, 41, 58, 740, DateTimeKind.Utc).AddTicks(3376),
+                            LikeCount = 0,
+                            PublishedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = 2,
+                            Summary = "Oddiy tushuntirish",
+                            Title = "Machine Learning nima?",
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AuthorId = 1,
+                            Category = 3,
+                            Content = "Matn",
+                            CreatedAt = new DateTime(2025, 11, 17, 7, 41, 58, 740, DateTimeKind.Utc).AddTicks(3379),
+                            LikeCount = 0,
+                            PublishedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = 2,
+                            Summary = "Motivatsiya qanday ishlaydi",
+                            Title = "Motivatsiya psixologiyasi",
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AuthorId = 1,
+                            Category = 1,
+                            Content = "Matn",
+                            CreatedAt = new DateTime(2025, 11, 17, 7, 41, 58, 740, DateTimeKind.Utc).AddTicks(3380),
+                            LikeCount = 0,
+                            PublishedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = 2,
+                            Summary = "Ta'limdagi zamonaviy usullar",
+                            Title = "Innovatsion ta'lim yondashuvlari",
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 5,
+                            AuthorId = 1,
+                            Category = 4,
+                            Content = "Matn",
+                            CreatedAt = new DateTime(2025, 11, 17, 7, 41, 58, 740, DateTimeKind.Utc).AddTicks(3382),
+                            LikeCount = 0,
+                            PublishedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = 2,
+                            Summary = "O'qish va hayot balansi",
+                            Title = "Lifestyle va samarali o'qish",
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 6,
+                            AuthorId = 1,
+                            Category = 2,
+                            Content = "Matn",
+                            CreatedAt = new DateTime(2025, 11, 17, 7, 41, 58, 740, DateTimeKind.Utc).AddTicks(3383),
+                            LikeCount = 0,
+                            PublishedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = 2,
+                            Summary = "2025 ilmiy yangiliklari",
+                            Title = "Fan olamidagi yangiliklar",
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 7,
+                            AuthorId = 1,
+                            Category = 3,
+                            Content = "Matn",
+                            CreatedAt = new DateTime(2025, 11, 17, 7, 41, 58, 740, DateTimeKind.Utc).AddTicks(3385),
+                            LikeCount = 0,
+                            PublishedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = 2,
+                            Summary = "Qisqa tushuncha",
+                            Title = "AI va Machine Learning farqi",
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 8,
+                            AuthorId = 1,
+                            Category = 2,
+                            Content = "Matn",
+                            CreatedAt = new DateTime(2025, 11, 17, 7, 41, 58, 740, DateTimeKind.Utc).AddTicks(3387),
+                            LikeCount = 0,
+                            PublishedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = 2,
+                            Summary = "Ta'lim va texnologiya",
+                            Title = "Texnologiyaning ta'limga ta'siri",
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 9,
+                            AuthorId = 1,
+                            Category = 4,
+                            Content = "Matn",
+                            CreatedAt = new DateTime(2025, 11, 17, 7, 41, 58, 740, DateTimeKind.Utc).AddTicks(3388),
+                            LikeCount = 0,
+                            PublishedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = 2,
+                            Summary = "AI yordamida dars berish",
+                            Title = "O'qituvchilar uchun AI qo'llanmalar",
+                            ViewCount = 0
+                        },
+                        new
+                        {
+                            Id = 10,
+                            AuthorId = 1,
+                            Category = 3,
+                            Content = "Matn",
+                            CreatedAt = new DateTime(2025, 11, 17, 7, 41, 58, 740, DateTimeKind.Utc).AddTicks(3390),
+                            LikeCount = 0,
+                            PublishedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = 2,
+                            Summary = "2025 yil uchun topilmalar",
+                            Title = "Yangi ilmiy tadqiqotlar",
+                            ViewCount = 0
+                        });
                 });
 
             modelBuilder.Entity("EducationalInnovations.Domain.Entities.ArticleTag", b =>
@@ -97,6 +239,134 @@ namespace EducationalInnovations.Infrastructure.Migrations
                     b.HasIndex("TagId");
 
                     b.ToTable("ArticleTags");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ArticleId = 1,
+                            TagId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ArticleId = 1,
+                            TagId = 4
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ArticleId = 1,
+                            TagId = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            ArticleId = 2,
+                            TagId = 5
+                        },
+                        new
+                        {
+                            Id = 5,
+                            ArticleId = 2,
+                            TagId = 9
+                        },
+                        new
+                        {
+                            Id = 6,
+                            ArticleId = 3,
+                            TagId = 6
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ArticleId = 3,
+                            TagId = 7
+                        },
+                        new
+                        {
+                            Id = 8,
+                            ArticleId = 4,
+                            TagId = 1
+                        },
+                        new
+                        {
+                            Id = 9,
+                            ArticleId = 4,
+                            TagId = 3
+                        },
+                        new
+                        {
+                            Id = 10,
+                            ArticleId = 5,
+                            TagId = 10
+                        },
+                        new
+                        {
+                            Id = 11,
+                            ArticleId = 5,
+                            TagId = 7
+                        },
+                        new
+                        {
+                            Id = 12,
+                            ArticleId = 6,
+                            TagId = 9
+                        },
+                        new
+                        {
+                            Id = 13,
+                            ArticleId = 6,
+                            TagId = 8
+                        },
+                        new
+                        {
+                            Id = 14,
+                            ArticleId = 7,
+                            TagId = 4
+                        },
+                        new
+                        {
+                            Id = 15,
+                            ArticleId = 7,
+                            TagId = 5
+                        },
+                        new
+                        {
+                            Id = 16,
+                            ArticleId = 8,
+                            TagId = 2
+                        },
+                        new
+                        {
+                            Id = 17,
+                            ArticleId = 8,
+                            TagId = 3
+                        },
+                        new
+                        {
+                            Id = 18,
+                            ArticleId = 9,
+                            TagId = 4
+                        },
+                        new
+                        {
+                            Id = 19,
+                            ArticleId = 9,
+                            TagId = 1
+                        },
+                        new
+                        {
+                            Id = 20,
+                            ArticleId = 10,
+                            TagId = 8
+                        },
+                        new
+                        {
+                            Id = 21,
+                            ArticleId = 10,
+                            TagId = 9
+                        });
                 });
 
             modelBuilder.Entity("EducationalInnovations.Domain.Entities.Comment", b =>
@@ -205,6 +475,68 @@ namespace EducationalInnovations.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Tags");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Description = "Innovatsiyalar haqida",
+                            Name = "Innovation"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Description = "Texnologiyalar",
+                            Name = "Technology"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Description = "Ta'lim mavzulari",
+                            Name = "Education"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Description = "Sun'iy intellekt",
+                            Name = "AI"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Description = "ML mavzulari",
+                            Name = "Machine Learning"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Description = "Psixologiya",
+                            Name = "Psychology"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Description = "Motivatsiya",
+                            Name = "Motivation"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Description = "Tadqiqotlar",
+                            Name = "Research"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Description = "Fan yangiliklari",
+                            Name = "Science"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Description = "Turmush tarzi",
+                            Name = "Lifestyle"
+                        });
                 });
 
             modelBuilder.Entity("EducationalInnovations.Domain.Entities.User", b =>
@@ -257,7 +589,7 @@ namespace EducationalInnovations.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = -1,
+                            Id = 1,
                             Email = "Admin@gmail.com",
                             FirstName = "Adminjon",
                             IsVerified = false,

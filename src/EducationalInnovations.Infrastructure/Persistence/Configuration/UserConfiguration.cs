@@ -32,7 +32,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
 
         return new User()
         {
-            Id = -1,
+            Id = 1,
             FirstName = "Adminjon",
             LastName = "Adminov",
             Email = "Admin@gmail.com",
